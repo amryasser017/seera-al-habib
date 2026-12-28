@@ -43,3 +43,6 @@ li::marker{color:var(--gd)}ul,ol{padding-inline-start:20px}
 ol.steps{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(105px,1fr));gap:8px;counter-reset:s}ol.steps li{background:var(--gs);border-radius:14px;padding:8px;text-align:center;counter-increment:s}ol.steps li::before{content:counter(s);color:var(--gd);font-weight:700;display:block;font-size:.8rem}ol.steps b,ol.steps small{display:block}ol.steps small{color:var(--soft)}
 summary .tag{margin-inline-start:14px}
 label.chk{display:flex;gap:10px;align-items:flex-start;cursor:pointer}label.chk input{margin-top:9px;accent-color:var(--g)}
+
+.map .svg svg{min-width:0}.map .svg{padding:0}
+.sh{border:1px solid var(--line);background:var(--bg);border-radius:99px;padding:0 12px;font-size:.75rem;cursor:pointer;margin-inline-start:6px}

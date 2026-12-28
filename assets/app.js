@@ -12,3 +12,24 @@ addEventListener('DOMContentLoaded',()=>{
  const done=store.get('done',{});$$('input[data-k]').forEach(i=>{i.checked=!!done[i.dataset.k];i.onchange=()=>{const d=store.get('done',{});d[i.dataset.k]=i.checked;store.set('done',d)}});
  if($('.search')||$('#count'))filter();
 });
+
+const ROOT=new URL('../',document.currentScript.src).href;
+if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register(ROOT+'sw.js').catch(()=>{});
+let prompt_;addEventListener('beforeinstallprompt',e=>{e.preventDefault();prompt_=e;const d=document.getElementById('install');if(d){d.innerHTML='<p style="text-align:center"><button class="btn">📲 ضيف الموقع على موبايلك</button></p>';d.querySelector('button').onclick=()=>{prompt_.prompt();d.innerHTML=''}}});
+addEventListener('DOMContentLoaded',()=>{
+ const path=location.href.slice(ROOT.length).split(/[?#]/)[0];
+ if(/^(episodes|family)\/\d+/.test(path)){
+   const q=new URLSearchParams(location.search),last=store.get('last',null);
+   if(q.has('r')&&last&&last.p===path)setTimeout(()=>scrollTo({top:last.y,behavior:'instant'}),150);
+   const save=()=>store.set('last',{p:path,t:document.querySelector('h1').textContent,y:Math.round(scrollY)});
+   let t;addEventListener('scroll',()=>{clearTimeout(t);t=setTimeout(save,300)},{passive:true});if(!q.has('r'))save();
+ }
+ const r=$('#resume'),l=store.get('last',null);
+ if(r&&l){const a=document.createElement('a');a.className='box';a.style.display='block';a.href=ROOT+l.p+'?r=1';a.textContent='↩ كمّل من مكان ما وقفت: '+l.t;r.append(a)}
+ const openHash=()=>{const e=location.hash&&document.getElementById(location.hash.slice(1));if(e){if(e.tagName==='DETAILS')e.open=true;setTimeout(()=>e.scrollIntoView(),100)}};openHash();addEventListener('hashchange',openHash);
+ $$('.sh').forEach(b=>b.onclick=()=>{const box=b.closest('[data-u]'),c=box.cloneNode(true);$$('.sh,.t,.tag',c).forEach(x=>x.remove());
+   const hold=document.createElement('div');hold.style.cssText='position:absolute;left:-9999px;width:600px';if(c.tagName==='DETAILS')c.open=true;hold.append(c);document.body.append(hold);
+   const text=c.innerText.replace(/[＋－]/g,'').replace(/\n{3,}/g,'\n\n').trim();hold.remove();
+   const url=ROOT+box.dataset.u;
+   if(navigator.share)navigator.share({text,url}).catch(()=>{});else open('https://wa.me/?text='+encodeURIComponent(text+'\n'+url),'_blank','noopener')});
+});
